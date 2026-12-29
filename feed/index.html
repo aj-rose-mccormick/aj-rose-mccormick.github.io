@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5PJ372BK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5PJ372BK');</script>
+<!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Feminist Who Riots · AJ Rose McCormick</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aj-rose-mccormick.github.io/feed/">
+  <meta name="description" content="The Feminist Who Riots: a space for feminist conversation. Follow AJ Rose McCormick on Instagram.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,72 +51,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Site menu (shared look with the other pages) */
-    .site-nav {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
+    /* Site menu (same as the other pages) */
+    .site-nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
+    .nav-inner{position:relative;max-width:var(--max);margin:0 auto;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;}
+    .nav-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;text-decoration:none;color:var(--ink);white-space:nowrap;margin-right:40px;}
+    .nav-links{display:flex;gap:32px;align-items:center;}
+    .nav-links a{text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);border-bottom:1px solid transparent;padding-bottom:3px;white-space:nowrap;}
+    .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--green);border-color:var(--green);}
+    .nav-links .nav-cta{color:var(--green);font-weight:600;}
+    .nav-toggle{display:none;background:none;border:1px solid var(--ink);color:var(--ink);padding:6px 12px;font-family:'Jost',sans-serif;font-size:.8rem;letter-spacing:.06em;cursor:pointer;}
+    @media(max-width:1100px){
+      .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:18px 22px 24px;border-bottom:1px solid var(--line);display:none;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,0.05);}
+      .nav-links.open{display:flex;}
+      .nav-toggle{display:inline-block;}
     }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 24px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px 32px;
-    }
-
-    .nav-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: 1.3rem;
-      text-decoration: none;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--ink-soft);
-      border-bottom: 1px solid transparent;
-      padding-bottom: 3px;
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-      color: var(--green);
-      border-color: var(--green);
-    }
-
-    .nav-links .nav-cta {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    @media (max-width: 640px) {
-      .nav-inner {
-        padding: 16px 22px;
-        justify-content: center;
-      }
-
-      .nav-links {
-        gap: 20px;
-        justify-content: center;
-      }
-    }
+    @media(max-width:640px){.nav-inner{padding:18px 22px;}}
 
     .instagram-intro {
       text-align: center;
@@ -283,13 +232,15 @@
   <header class="site-nav">
     <div class="nav-inner">
       <a href="/" class="nav-name">AJ Rose McCormick</a>
-      <nav class="nav-links" aria-label="Site">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Site">
         <a href="/">Home</a>
+        <a href="/in-action/">In Action</a>
         <a href="/speaking/">Speaking</a>
         <a href="/workshops/">Workshops</a>
         <a href="/press/">Press</a>
         <a href="/feed/" aria-current="page">Feed</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/">Substack</a>
         <a href="/#contact" class="nav-cta">Book Now</a>
       </nav>
     </div>
@@ -342,6 +293,11 @@
   </section>
 
   <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
+
+  <script>
+    var navToggle=document.getElementById('navToggle'), navLinks=document.getElementById('navLinks');
+    navToggle.addEventListener('click',function(){var o=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',o);});
+  </script>
 
 </body>
 </html>

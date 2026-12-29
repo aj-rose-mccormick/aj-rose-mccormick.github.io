@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aj-rose-mccormick.github.io/sitemap.xml
