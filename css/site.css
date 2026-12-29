@@ -399,3 +399,11 @@ nav.links{gap:24px;}
   .track-jump .btn{width:100%;max-width:320px;text-align:center;}
 }
 .wk-tab::after{margin-top:auto;padding-top:12px;} .wk-title{min-height:4.4em;} @media(max-width:780px){.wk-title{min-height:0;}}
+
+/* Big centered manifesto line */
+.manifesto-band{padding:90px 0;text-align:center;border-top:1px solid var(--line);}
+.manifesto-big{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:var(--green);font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.2;max-width:22ch;margin:0 auto;}
+.manifesto-big::before,.manifesto-big::after{content:"";display:block;width:48px;height:1px;background:var(--green);margin:0 auto 32px;}
+.manifesto-big::after{margin:32px auto 0;}
+@media(max-width:640px){.manifesto-band{padding:64px 0;}}
+.manifesto-big{max-width:26ch;text-wrap:balance;}
