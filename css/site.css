@@ -195,7 +195,7 @@ footer.cta .figure-side{border-color:#3A4A43;}
 .wk-title{display:flex;align-items:center;justify-content:center;min-height:5em;margin-bottom:12px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.45rem;line-height:1.25;}
 .wk-tag{display:block;min-height:5.4em;font-size:1rem;line-height:1.7;color:var(--ink-soft);}
 .wk-tab::after{content:"+";margin-top:10px;font-size:1.9rem;line-height:1;color:var(--green);}
-@media(min-width:900px){.wk-cols{position:relative;left:50%;transform:translateX(-50%);width:min(1160px,calc(100vw - 48px));}}
+
 .wk-tab:hover{border-color:var(--green);}
 .wk-tab:hover .wk-title{color:var(--green);}
 .wk-tab.active{background:var(--green);border-color:var(--green);}
@@ -369,3 +369,33 @@ footer.cta.compact p{margin-bottom:30px;}
 footer.cta.mini{padding:10px 0 40px;}
 footer.cta.mini .foot-links{margin-top:0;border-top:none;}
 .submit-btn{font-size:.95rem;padding:15px 30px;}
+
+/* ---- Spacing & polish pass ---- */
+/* Menu: fit inside the page width on laptops */
+nav.links{gap:24px;}
+.nav-name{margin-right:28px;}
+@media(min-width:1241px) and (max-width:1340px){nav.links{gap:18px;} nav.links a{letter-spacing:.06em;}}
+/* About photo: taller, and stays in view beside the longer text */
+.photo-stack img.tall{aspect-ratio:4/5;object-position:center 30%;}
+@media(min-width:821px){.photo-stack{position:sticky;top:110px;}}
+/* Speaking: less empty space between the photos and "Where I've Spoken" */
+.spoke{padding-top:8px;}
+/* Workshops cards: less empty space inside each card */
+.wk-tab{padding:36px 18px 28px;}
+.wk-title{min-height:3.2em;}
+.wk-tag{min-height:3.6em;}
+/* Consulting: breathing room above the line after "Something else" */
+.something-else{padding:70px 0 70px;}
+.consult-photo{margin:44px auto 0;}
+/* Footer links wrap neatly on phones */
+.foot-social{flex-wrap:wrap;gap:12px 22px;}
+.foot-social a{white-space:nowrap;}
+@media(max-width:640px){
+  /* Hero tags fit on one line */
+  .hero-tags span{padding:0 10px;font-size:.72rem;}
+  /* Stacked two-column text: tighter gaps */
+  .exp-grid,.quote-block .support{gap:24px;}
+  /* Consulting jump buttons: same width */
+  .track-jump .btn{width:100%;max-width:320px;text-align:center;}
+}
+.wk-tab::after{margin-top:auto;padding-top:12px;} .wk-title{min-height:4.4em;} @media(max-width:780px){.wk-title{min-height:0;}}
