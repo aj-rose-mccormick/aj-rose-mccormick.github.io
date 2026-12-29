@@ -343,3 +343,12 @@ footer.cta.compact p{margin-bottom:30px;}
 .watch-video{max-width:380px;width:100%;justify-self:center;}
 .card-link{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:500;color:var(--green);text-decoration:none;border-bottom:1px solid var(--green);}
 .card-link:hover{color:var(--ink);border-color:var(--ink);}
+
+/* Consulting page: two tracks */
+.track-jump{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+.track-head{text-align:center;max-width:680px;margin:0 auto 40px;}
+.track-head h2{font-size:2rem;margin:14px 0 16px;}
+.track-head p{color:var(--ink-soft);}
+.something-else{padding:70px 0 10px;}
+.something-else h2{font-size:1.7rem;margin-bottom:12px;}
+.something-else p{color:var(--ink-soft);max-width:560px;margin:0 auto;}
