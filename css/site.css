@@ -322,3 +322,12 @@ footer.cta.compact p{margin-bottom:30px;}
 /* In Action page: coming-soon placeholder */
 .coming-soon{text-align:center;border:1px solid var(--line);background:var(--paper-alt);padding:56px 24px;max-width:640px;margin:0 auto;}
 .coming-soon-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--ink-soft);margin:0 0 18px;}
+
+/* Home: featured video */
+.watch-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+@media(max-width:820px){.watch-grid{grid-template-columns:1fr;gap:30px;}}
+.watch-copy h2{font-size:2rem;margin:14px 0 18px;}
+.watch-copy p{color:var(--ink-soft);}
+.watch-video{max-width:380px;width:100%;justify-self:center;}
+.card-link{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:500;color:var(--green);text-decoration:none;border-bottom:1px solid var(--green);}
+.card-link:hover{color:var(--ink);border-color:var(--ink);}
