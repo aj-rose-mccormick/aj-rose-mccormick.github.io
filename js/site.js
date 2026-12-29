@@ -43,13 +43,13 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
   function show(html){st.hidden=false; st.innerHTML=html;}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(f.querySelector('[name=_honey]').value) return;
+    if(f.querySelector('[name=botcheck]').checked) return;
     btn.disabled=true; btn.textContent='Sending…';
-    show('Sending… This can take up to a minute.<br>Please keep this page open.');
-    var slow=setTimeout(function(){show('Still sending… Thanks for your patience. You can also email me directly at <a href="mailto:'+mail+'">'+mail+'</a>.');},20000);
+    show('Sending…');
+    var slow=setTimeout(function(){show('Still sending… Thanks for your patience. You can also email me directly at <a href="mailto:'+mail+'">'+mail+'</a>.');},12000);
     var ctrl=window.AbortController?new AbortController():null;
     var stop=setTimeout(function(){ if(ctrl) ctrl.abort(); },120000);
-    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:ctrl?ctrl.signal:undefined})
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:ctrl?ctrl.signal:undefined})
       .then(function(r){return r.json();})
       .then(function(d){ if(String(d.success)==='true'){ location.href='/book/thanks/'; } else { throw new Error(d.message||'failed'); } })
       .catch(function(){

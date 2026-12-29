@@ -47,12 +47,12 @@
         <p class="book-lede">Tell me about your organization, event, or campaign. Whether you're looking for a workshop, a talk, or consulting, I'll get back to you within a day.</p>
         <div class="hero-tags" style="margin-bottom:0;"><span>Workshops</span><span>Speaking</span><span>Consulting</span></div>
       </div>
-      <form class="booking-form" action="https://formsubmit.co/aj.rose.mccormick@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New booking inquiry: AJ Rose McCormick site">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://aj-rose-mccormick.github.io/book/thanks/">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <form class="booking-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+        <input type="hidden" name="subject" value="New booking inquiry: AJ Rose McCormick site">
+        <input type="hidden" name="from_name" value="AJ Rose McCormick website">
+        <input type="hidden" name="redirect" value="https://aj-rose-mccormick.github.io/book/thanks/">
+        <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <label for="f-name">Name</label>
           <input type="text" id="f-name" name="Name" required>
