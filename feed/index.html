@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5PJ372BK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Feminist Who Riots · AJ Rose McCormick</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #20302A;
+      --paper: #F3F1EA;
+      --line: #C7C2B2;
+      --green: #3F6E52;
+      --ink-soft: #4B554F;
+      --paper-alt: #EAE6DA;
+      --max: 1060px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Site menu (shared with the Home and Blog pages) */
+    .site-nav {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 32px;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .nav-links .nav-cta {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding: 16px 22px;
+        justify-content: center;
+      }
+
+      .nav-links {
+        gap: 20px;
+        justify-content: center;
+      }
+    }
+
+    .instagram-intro {
+      text-align: center;
+      padding: 75px 22px 70px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .mark {
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      color: var(--ink);
+      letter-spacing: -0.04em;
+    }
+
+    .instagram-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin: 0 0 22px;
+    }
+
+    .instagram-intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 6vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      margin: 0 auto 26px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .instagram-description {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(21px, 2.5vw, 26px);
+      line-height: 1.45;
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: var(--green);
+    }
+
+    .instagram-invitation {
+      font-family: 'Jost', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 570px;
+      margin: 0 auto 30px;
+      color: var(--ink-soft);
+    }
+
+    .instagram-link {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      transition: color 0.2s ease;
+    }
+
+    .instagram-link:hover {
+      color: var(--ink);
+    }
+
+    .instagram-feed-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 25px 20px;
+      background: var(--green);
+    }
+
+    .instagram-feed-divider span {
+      height: 1px;
+      width: 65px;
+      background: var(--paper);
+      opacity: 0.65;
+    }
+
+    .instagram-feed-divider p {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--paper);
+      margin: 0;
+    }
+
+    .instagram-feed-section {
+      background: var(--paper);
+      padding: 45px 22px 75px;
+    }
+
+    .instagram-feed-container {
+      max-width: var(--max);
+      margin: 0 auto;
+      overflow: visible;
+      scrollbar-width: none;
+    }
+
+    .instagram-feed-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sk-instagram-feed {
+      width: 100%;
+      max-width: 100%;
+      overflow: visible;
+    }
+
+    @media (max-width: 480px) {
+      .instagram-intro {
+        padding: 60px 10px 55px;
+      }
+
+      .mark {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+      }
+
+      .instagram-intro h1 {
+        font-size: clamp(1.4rem, 5.8vw, 1.8rem);
+        letter-spacing: -0.03em;
+      }
+
+      .instagram-description {
+        font-size: 21px;
+      }
+
+      .instagram-invitation {
+        font-size: 14px;
+      }
+
+      .instagram-feed-section {
+        padding: 30px 12px 55px;
+      }
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-name">AJ Rose McCormick</a>
+      <nav class="nav-links" aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/feed/" aria-current="page">Feed</a>
+        <a href="/blog/">Blog</a>
+        <a href="/#contact" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="instagram-intro">
+
+    <div class="mark">AM</div>
+
+    <p class="instagram-eyebrow">
+      A SPACE FOR FEMINIST CONVERSATION
+    </p>
+
+    <h1>The Feminist Who Riots</h1>
+
+    <p class="instagram-description">
+      Feminism doesn't happen in a vacuum. It lives in our conversations,
+      our communities, our resistance, and the stories we choose to tell.
+    </p>
+
+    <p class="instagram-invitation">
+      This is where those conversations continue through reflections,
+      activism, art, commentary, and the everyday work of imagining
+      a more just world.
+    </p>
+
+    <a class="instagram-link"
+       href="https://www.instagram.com/thefeminist.who.riots/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Follow along on Instagram · @thefeminist.who.riots ↗
+    </a>
+
+  </section>
+
+  <div class="instagram-feed-divider">
+    <span></span>
+    <p>THE FEED</p>
+    <span></span>
+  </div>
+
+  <section class="instagram-feed-section">
+    <div class="instagram-feed-container">
+
+      <div class="sk-instagram-feed"
+           data-embed-id="25729568">
+      </div>
+
+    </div>
+  </section>
+
+  <script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
+
+</body>
+</html>
