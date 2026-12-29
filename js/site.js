@@ -29,3 +29,8 @@ function toggleList(btn){
 document.querySelectorAll('.list.collapsible').forEach(function(l){
   l.classList.remove('collapsed'); l.dataset.shown=3; renderList(l);
 });
+(function(){
+  var sel=document.getElementById('f-type'); if(!sel) return;
+  var t=new URLSearchParams(location.search).get('type'); if(!t) return;
+  for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(t.toLowerCase())===0){ sel.selectedIndex=i; break; } }
+})();
