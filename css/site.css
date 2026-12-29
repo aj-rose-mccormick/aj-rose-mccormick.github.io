@@ -407,3 +407,4 @@ nav.links{gap:24px;}
 .manifesto-big::after{margin:32px auto 0;}
 @media(max-width:640px){.manifesto-band{padding:64px 0;}}
 .manifesto-big{max-width:26ch;text-wrap:balance;}
+.watch-title{text-wrap:balance;}
