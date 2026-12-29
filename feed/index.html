@@ -46,7 +46,9 @@
         <p class="page-sub">This is where those conversations continue through reflections, activism, art, commentary, and the everyday work of imagining a more just world.</p>
         <a class="card-link" href="https://www.instagram.com/thefeminist.who.riots/" target="_blank" rel="noopener noreferrer">Follow along on Instagram · @thefeminist.who.riots ↗</a>
       </div>
-      <div class="sk-instagram-feed" data-embed-id="25729568"></div>
+      <div class="ig-grid" id="ig-grid" hidden></div>
+      <div class="ig-more" id="ig-more" hidden><a class="btn" href="https://www.instagram.com/thefeminist.who.riots/" target="_blank" rel="noopener noreferrer">See more on Instagram</a></div>
+      <div class="sk-instagram-feed" id="sk-feed"></div>
     </div>
   </section>
 
@@ -72,6 +74,25 @@
 </main>
 
 <script src="/js/site.js"></script>
-<script src="https://widgets.sociablekit.com/instagram-feed/widget.js" defer></script>
+<script>
+/* Own Instagram feed (data/feed.json, updated by a GitHub job). Falls back to the old widget until it exists. */
+(function(){
+  function fallback(){var d=document.getElementById('sk-feed'); d.setAttribute('data-embed-id','25729568');
+    var s=document.createElement('script'); s.src='https://widgets.sociablekit.com/instagram-feed/widget.js'; s.defer=true; document.body.appendChild(s);}
+  fetch('/data/feed.json',{cache:'no-cache'}).then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(d){
+    var posts=(d&&d.posts)||[]; if(!posts.length) throw 0;
+    var g=document.getElementById('ig-grid');
+    posts.forEach(function(p){
+      var a=document.createElement('a'); a.className='ig-post'; a.href=p.link; a.target='_blank'; a.rel='noopener noreferrer';
+      var cap=(p.caption||'').split('\n')[0]; a.setAttribute('aria-label',(cap||'Instagram post')+' (opens Instagram)');
+      var img=document.createElement('img'); img.src=p.image; img.alt=cap||'Instagram post by AJ Rose McCormick'; img.loading='lazy'; a.appendChild(img);
+      if(p.type==='VIDEO'){var b=document.createElement('span'); b.className='ig-badge'; b.textContent='▶'; b.setAttribute('aria-hidden','true'); a.appendChild(b);}
+      if(cap){var c=document.createElement('span'); c.className='ig-cap'; c.textContent=cap.length>110?cap.slice(0,108)+'…':cap; a.appendChild(c);}
+      g.appendChild(a);
+    });
+    g.hidden=false; document.getElementById('ig-more').hidden=false; document.getElementById('sk-feed').remove();
+  }).catch(fallback);
+})();
+</script>
 </body>
 </html>
