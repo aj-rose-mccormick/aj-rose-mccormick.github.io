@@ -45,7 +45,7 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
     e.preventDefault();
     if(f.querySelector('[name=_honey]').value) return;
     btn.disabled=true; btn.textContent='Sending…';
-    show('Sending your inquiry. This can take up to a minute, please keep this page open.');
+    show('Sending… This can take up to a minute.<br>Please keep this page open.');
     var slow=setTimeout(function(){show('Still sending… Thanks for your patience. You can also email me directly at <a href="mailto:'+mail+'">'+mail+'</a>.');},20000);
     var ctrl=window.AbortController?new AbortController():null;
     var stop=setTimeout(function(){ if(ctrl) ctrl.abort(); },120000);
