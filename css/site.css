@@ -434,3 +434,13 @@ nav.links{gap:24px;}
 .t-page .t-feature{margin:46px auto 10px;}
 .testimonials .t-feature + .center{margin-top:30px;}
 .t-page .t-feature + .tgrid{margin-top:50px;}
+/* Testimonial slider */
+.t-slider{position:relative;max-width:900px;margin:40px auto 0;padding:0 76px;text-align:center;}
+.t-viewport{display:flex;align-items:center;justify-content:center;}
+.t-quote{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.35rem,2.6vw,1.95rem);line-height:1.42;color:var(--ink);text-wrap:balance;transition:opacity .25s ease;}
+.t-quote.out{opacity:0;}
+.t-arrow{position:absolute;top:50%;transform:translateY(-70%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--green);font-size:1.2rem;cursor:pointer;transition:background .2s,color .2s;}
+.t-arrow:hover,.t-arrow:focus-visible{background:var(--green);color:#fff;border-color:var(--green);}
+.t-prev{left:0}.t-next{right:0}
+.t-count{margin-top:22px;font-size:.78rem;letter-spacing:.12em;color:var(--ink-soft);}
+@media(max-width:640px){.t-slider{padding:0 0 64px;} .t-arrow{top:auto;bottom:0;transform:none;width:44px;height:44px;} .t-prev{left:calc(50% - 60px)} .t-next{right:calc(50% - 60px)} .t-count{position:absolute;left:0;right:0;bottom:-34px;}}
