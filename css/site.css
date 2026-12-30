@@ -425,3 +425,11 @@ nav.links{gap:24px;}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;}.testimonials{padding:64px 0;}}
 .tcard{justify-content:flex-start;}
 .tgrid{display:block;columns:3;column-gap:20px;} .tcard{break-inside:avoid;margin:0 0 20px;display:block;} @media(max-width:900px){.tgrid{columns:1;}} @media(min-width:901px) and (max-width:1100px){.tgrid{columns:2;}}
+
+/* Testimonials page */
+.t-page{padding-top:70px;}
+.t-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2rem;margin:14px 0 0;}
+.t-page .page-sub{margin-top:14px;}
+.t-group{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.6rem;margin:60px 0 0;padding-top:28px;border-top:1px solid var(--line);}
+.t-page .t-feature{margin:46px auto 10px;}
+.testimonials .t-feature + .center{margin-top:30px;}
