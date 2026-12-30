@@ -490,3 +490,4 @@ nav.links{gap:24px;}
 .t-prev{left:0}.t-next{right:0}
 .t-count{margin-top:22px;font-size:.78rem;letter-spacing:.12em;color:var(--ink-soft);}
 @media(max-width:640px){.t-slider{padding:0 0 64px;} .t-arrow{top:auto;bottom:0;transform:none;width:44px;height:44px;} .t-prev{left:calc(50% - 60px)} .t-next{right:calc(50% - 60px)} .t-count{position:absolute;left:0;right:0;bottom:-34px;}}
+.role-ig{display:inline-block;margin:-4px 0 12px;font-size:.82rem;color:var(--green);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;}.role-ig:hover{opacity:.75;}
