@@ -423,3 +423,4 @@ nav.links{gap:24px;}
 .tcard{margin:0;border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.25);}
 .tcard blockquote{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.5;color:var(--ink);}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;}.testimonials{padding:64px 0;}}
+.tcard{justify-content:flex-start;}
