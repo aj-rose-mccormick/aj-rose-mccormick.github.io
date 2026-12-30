@@ -424,3 +424,4 @@ nav.links{gap:24px;}
 .tcard blockquote{margin:0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.5;color:var(--ink);}
 @media(max-width:900px){.tgrid{grid-template-columns:1fr;}.testimonials{padding:64px 0;}}
 .tcard{justify-content:flex-start;}
+.tgrid{display:block;columns:3;column-gap:20px;} .tcard{break-inside:avoid;margin:0 0 20px;display:block;} @media(max-width:900px){.tgrid{columns:1;}} @media(min-width:901px) and (max-width:1100px){.tgrid{columns:2;}}
