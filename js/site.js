@@ -35,20 +35,29 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
   for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(t.toLowerCase())===0){ sel.selectedIndex=i; break; } }
 })();
 
-/* Booking form: opens the visitor's email app with the inquiry filled in (no outside service) */
+/* Booking form: send in the background, show progress, offer email fallback */
 (function(){
-  var f=document.querySelector('form.booking-form'); if(!f) return;
-  var st=f.querySelector('.form-status');
+  var f=document.querySelector('form.booking-form'); if(!f||!window.fetch) return;
+  var btn=f.querySelector('.submit-btn'), st=f.querySelector('.form-status');
   var mail='aj.rose.mccormick'+'@'+'gmail.com';
+  function show(html){st.hidden=false; st.innerHTML=html;}
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var v=function(n){var el=f.elements[n];return el?el.value.trim():'';};
-    var name=v('Name'), org=v('Organization');
-    var subject='Booking inquiry from '+name+(org?' ('+org+')':'');
-    var body=['Name: '+name,'Email: '+v('Email'),'Organization: '+org,'Looking for: '+v('Inquiry type'),'Event date: '+v('Event date'),'',v('Message')].join('\n');
-    var href='mailto:'+mail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    if(st){st.hidden=false; st.innerHTML='Your email app should open with your message filled in. Press send there to reach me. If nothing opened, <a href="'+href+'">try again</a> or email me at <a href="mailto:'+mail+'">'+mail+'</a>.';}
-    window.location.href=href;
+    if(f.querySelector('[name=_honey]').value) return;
+    btn.disabled=true; btn.textContent='Sending…';
+    show('Sending… This can take up to a minute.<br>Please keep this page open.');
+    var slow=setTimeout(function(){show('Still sending… Thanks for your patience. You can also email me directly at <a href="mailto:'+mail+'">'+mail+'</a>.');},20000);
+    var ctrl=window.AbortController?new AbortController():null;
+    var stop=setTimeout(function(){ if(ctrl) ctrl.abort(); },120000);
+    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){return r.json();})
+      .then(function(d){ if(String(d.success)==='true'){ location.href='/book/thanks/'; } else { throw new Error(d.message||'failed'); } })
+      .catch(function(){
+        btn.disabled=false; btn.textContent='Send Inquiry';
+        var body=encodeURIComponent(['Name: '+f.Name.value,'Organization: '+f.Organization.value,'Looking for: '+f['Inquiry type'].value,'Event date: '+f['Event date'].value,'',f.Message.value].join('\n'));
+        show('Sorry, the form didn\u2019t go through. <a href="mailto:'+mail+'?subject='+encodeURIComponent('Booking inquiry')+'&body='+body+'">Send it by email instead</a>. Your message is already filled in.');
+      })
+      .finally(function(){clearTimeout(slow);clearTimeout(stop);});
   });
 })();
 

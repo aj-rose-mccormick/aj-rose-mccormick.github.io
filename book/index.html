@@ -47,7 +47,12 @@
         <p class="book-lede">Tell me about your organization, event, or campaign. Whether you're looking for a workshop, a talk, or consulting, I'll get back to you within a day.</p>
         <div class="hero-tags" style="margin-bottom:0;"><span>Workshops</span><span>Speaking</span><span>Consulting</span></div>
       </div>
-      <form class="booking-form" action="mailto:aj.rose.mccormick@gmail.com?subject=Booking%20inquiry" method="post" enctype="text/plain">
+      <form class="booking-form" action="https://formsubmit.co/aj.rose.mccormick@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New booking inquiry: AJ Rose McCormick site">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://aj-rose-mccormick.github.io/book/thanks/">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <label for="f-name">Name</label>
           <input type="text" id="f-name" name="Name" required>
@@ -80,7 +85,7 @@
         </div>
         <button type="submit" class="btn btn-solid submit-btn">Send Inquiry</button>
         <p class="form-status" role="status" aria-live="polite" hidden></p>
-        <p class="form-note" style="margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);text-align:center;">Send Inquiry opens your email app with your message filled in. You can also email me at <a href="mailto:aj.rose.mccormick@gmail.com" style="color:var(--green);">aj.rose.mccormick@gmail.com</a>.</p>
+        <p class="form-note" style="margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);text-align:center;">Prefer email? Write to me at <a href="mailto:aj.rose.mccormick@gmail.com" style="color:var(--green);">aj.rose.mccormick@gmail.com</a>.</p>
       </form>
       <p class="book-alt">Prefer social? Reach me on <a href="https://www.instagram.com/thefeminist.who.riots/">Instagram</a> or <a href="https://www.linkedin.com/in/aj-mccormick">LinkedIn</a>.</p>
     </div>
@@ -101,6 +106,6 @@
 
 </main>
 
-<script src="/js/site.js?v=202612312010"></script>
+<script src="/js/site.js?v=202612312015"></script>
 </body>
 </html>
