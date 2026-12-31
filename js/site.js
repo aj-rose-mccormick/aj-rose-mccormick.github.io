@@ -35,16 +35,22 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
   for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(t.toLowerCase())===0){ sel.selectedIndex=i; break; } }
 })();
 
-/* Booking form: paused while the form service is replaced (FormSubmit's domain is offline) */
+/* Booking form: Web3Forms. Until the access key is pasted into book/index.html, Send shows a friendly note instead of posting. */
 (function(){
   var f=document.querySelector('form.booking-form'); if(!f) return;
+  var key=f.querySelector('input[name="access_key"]');
+  var btn=f.querySelector('.submit-btn');
   var status=f.querySelector('.form-status');
   f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(status){
-      status.innerHTML='Thanks for reaching out! The booking form is being updated right now, so it can\'t send messages yet. Please reach me on <a href="https://www.instagram.com/thefeminist.who.riots/">Instagram</a> or <a href="https://www.linkedin.com/in/aj-mccormick">LinkedIn</a> in the meantime.';
-      status.hidden=false;
+    if(!key || !key.value || key.value.indexOf('PASTE_')===0){
+      e.preventDefault();
+      if(status){
+        status.innerHTML='Thanks for reaching out! The booking form is being updated right now, so it can\'t send messages yet. Please reach me on <a href="https://www.instagram.com/thefeminist.who.riots/">Instagram</a> or <a href="https://www.linkedin.com/in/aj-mccormick">LinkedIn</a> in the meantime.';
+        status.hidden=false;
+      }
+      return;
     }
+    if(btn){ btn.textContent='Sending…'; }
   });
 })();
 
