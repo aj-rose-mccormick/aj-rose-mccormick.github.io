@@ -493,3 +493,5 @@ nav.links{gap:24px;}
 .role-ig{display:inline-block;margin:-4px 0 12px;font-size:.82rem;color:var(--green);text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;}.role-ig:hover{opacity:.75;}
 .stat-num{font-variant-numeric:lining-nums;}
 .role-lens{margin-top:22px;}
+.role-card .role-work{margin-bottom:22px;}
+.role-card .role-lens{margin-top:auto;}
