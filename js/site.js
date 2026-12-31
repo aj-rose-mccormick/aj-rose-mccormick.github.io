@@ -35,11 +35,17 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
   for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(t.toLowerCase())===0){ sel.selectedIndex=i; break; } }
 })();
 
-/* Booking form: normal post to FormSubmit (its AJAX endpoint won't send the activation email) */
+/* Booking form: paused while the form service is replaced (FormSubmit's domain is offline) */
 (function(){
   var f=document.querySelector('form.booking-form'); if(!f) return;
-  var btn=f.querySelector('.submit-btn');
-  f.addEventListener('submit',function(){ if(btn){ btn.textContent='Sending…'; } });
+  var status=f.querySelector('.form-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(status){
+      status.innerHTML='Thanks for reaching out! The booking form is being updated right now, so it can\'t send messages yet. Please reach me on <a href="https://www.instagram.com/thefeminist.who.riots/">Instagram</a> or <a href="https://www.linkedin.com/in/aj-mccormick">LinkedIn</a> in the meantime.';
+      status.hidden=false;
+    }
+  });
 })();
 
 /* Testimonial slider: quotes live in /data/testimonials.json */
