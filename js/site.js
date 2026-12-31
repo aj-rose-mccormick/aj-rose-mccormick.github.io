@@ -35,30 +35,11 @@ document.querySelectorAll('.list.collapsible').forEach(function(l){
   for (var i=0;i<sel.options.length;i++){ if(sel.options[i].text.toLowerCase().indexOf(t.toLowerCase())===0){ sel.selectedIndex=i; break; } }
 })();
 
-/* Booking form: send in the background, show progress, offer email fallback */
+/* Booking form: normal post to FormSubmit (its AJAX endpoint won't send the activation email) */
 (function(){
-  var f=document.querySelector('form.booking-form'); if(!f||!window.fetch) return;
-  var btn=f.querySelector('.submit-btn'), st=f.querySelector('.form-status');
-  var mail='aj.rose.mccormick'+'@'+'gmail.com';
-  function show(html){st.hidden=false; st.innerHTML=html;}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(f.querySelector('[name=_honey]').value) return;
-    btn.disabled=true; btn.textContent='Sending…';
-    show('Sending… This can take up to a minute.<br>Please keep this page open.');
-    var slow=setTimeout(function(){show('Still sending… Thanks for your patience. You can also email me directly at <a href="mailto:'+mail+'">'+mail+'</a>.');},20000);
-    var ctrl=window.AbortController?new AbortController():null;
-    var stop=setTimeout(function(){ if(ctrl) ctrl.abort(); },120000);
-    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'},signal:ctrl?ctrl.signal:undefined})
-      .then(function(r){return r.json();})
-      .then(function(d){ if(String(d.success)==='true'){ location.href='/book/thanks/'; } else { throw new Error(d.message||'failed'); } })
-      .catch(function(){
-        btn.disabled=false; btn.textContent='Send Inquiry';
-        var body=encodeURIComponent(['Name: '+f.Name.value,'Organization: '+f.Organization.value,'Looking for: '+f['Inquiry type'].value,'Event date: '+f['Event date'].value,'',f.Message.value].join('\n'));
-        show('Sorry, the form didn\u2019t go through. <a href="mailto:'+mail+'?subject='+encodeURIComponent('Booking inquiry')+'&body='+body+'">Send it by email instead</a>. Your message is already filled in.');
-      })
-      .finally(function(){clearTimeout(slow);clearTimeout(stop);});
-  });
+  var f=document.querySelector('form.booking-form'); if(!f) return;
+  var btn=f.querySelector('.submit-btn');
+  f.addEventListener('submit',function(){ if(btn){ btn.textContent='Sending…'; } });
 })();
 
 /* Testimonial slider: quotes live in /data/testimonials.json */
